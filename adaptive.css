@@ -1,0 +1,175 @@
+/* ===== МОБИЛЬНЫЕ УСТРОЙСТВА (max-width: 576px) ===== */
+@media (max-width: 576px) {
+    :root {
+        --spacing-unit: 6px;
+    }
+    
+    .container {
+        padding: 0 calc(var(--spacing-unit) * 2);
+    }
+    
+    /* Типография для мобильных */
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    h3 {
+        font-size: 1.3rem;
+    }
+    
+    /* Hero секция */
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+    }
+    
+    /* Навигация */
+    .nav-list {
+        flex-direction: column;
+        gap: var(--spacing-unit);
+    }
+    
+    .nav-link {
+        display: block;
+        text-align: center;
+    }
+    
+    /* Внутренняя навигация */
+    .internal-nav a {
+        display: block;
+        margin: var(--spacing-unit) 0;
+    }
+    
+    /* Галерея */
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Карточки и секции */
+    .content-section,
+    .card {
+        padding: calc(var(--spacing-unit) * 3);
+    }
+    
+    /* Таблицы */
+    table {
+        display: block;
+        overflow-x: auto;
+        font-size: 0.9rem;
+    }
+    
+    /* Формы */
+    form {
+        padding: calc(var(--spacing-unit) * 3);
+    }
+}
+
+/* ===== ПЛАНШЕТЫ (max-width: 768px) ===== */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .nav-list {
+        gap: var(--spacing-unit);
+    }
+    
+    .nav-link {
+        padding: calc(var(--spacing-unit) * 1) calc(var(--spacing-unit) * 2);
+        font-size: 0.9rem;
+    }
+    
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .gallery {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    
+    .internal-nav {
+        padding: var(--spacing-unit);
+    }
+    
+    .internal-nav a {
+        margin: 0 var(--spacing-unit);
+        font-size: 0.9rem;
+    }
+}
+
+/* ===== НОУТБУКИ (max-width: 992px) ===== */
+@media (max-width: 992px) {
+    .container {
+        max-width: 100%;
+    }
+    
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+}
+
+/* ===== БОЛЬШИЕ ЭКРАНЫ (min-width: 1200px) ===== */
+@media (min-width: 1200px) {
+    .container {
+        max-width: var(--container-width);
+    }
+    
+    .gallery {
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    }
+}
+
+/* ===== ОБЩИЕ АДАПТИВНЫЕ СТИЛИ ===== */
+@media (max-width: 768px) {
+    /* Увеличиваем зону клика для тач-устройств */
+    .btn, .nav-link {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Уменьшаем отступы */
+    main {
+        padding: calc(var(--spacing-unit) * 3) 0;
+    }
+    
+    /* Скрываем некоторые декоративные элементы */
+    .nav-link.active::after {
+        display: none;
+    }
+}
+
+/* ===== PRINT СТИЛИ ===== */
+@media print {
+    .header, .footer, .internal-nav, .btn {
+        display: none;
+    }
+    
+    body {
+        color: black;
+        background: white;
+        font-size: 12pt;
+    }
+    
+    a {
+        color: black;
+        text-decoration: underline;
+    }
+    
+    .container {
+        max-width: 100%;
+        padding: 0;
+    }
+    
+    img {
+        max-width: 50% !important;
+    }
+}
